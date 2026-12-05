@@ -17,23 +17,12 @@ function GoldHEN() {
     storage.session.set('payload_path', HEN_BASE_PATH + filename);
 }
 
-function PS4HEN() {
-    var PS4HENFile = "";
-    if (getPs4FwVersion() == 4.74) PS4HENFile = "PS4HEN-474.bin";
-    else if (getPs4FwVersion() == 4.55) PS4HENFile = "PS4HEN-455.bin";
-    else PS4HENFile = "PS4HEN.bin"; 
-
-    storage.session.set('payload_path', HEN_BASE_PATH + PS4HENFile);
-}
-
 function nexHEN() {
     storage.session.set('payload_path', HEN_BASE_PATH + 'nexHEN-ps4.elf');
 }
 
 function chooseHEN() {
-    if (user.currentJbFlavor === 'PS4HEN') {
-        PS4HEN();
-    } else if (user.currentJbFlavor === 'nexHEN'){
+    if (user.currentJbFlavor === 'nexHEN'){
         nexHEN();
     } else {
         GoldHEN();
@@ -91,6 +80,11 @@ function saveJbFlavor(name, value) {
 
 function loadJbFlavor() {
     var flavor = user.currentJbFlavor || DEFAULT_HEN;
+    if (flavor === 'PS4HEN') {
+        flavor = DEFAULT_HEN;
+        user.currentJbFlavor = DEFAULT_HEN;
+        storage.set('jailbreakFlavor', DEFAULT_HEN);
+    }
     var henRadio  = document.querySelector('input[name="hen"][value="' + flavor + '"]');
     var hen2Radio = document.querySelector('input[name="hen2"][value="' + flavor + '"]');
     if (henRadio)  henRadio.checked  = true;
@@ -105,8 +99,6 @@ function updateHenFlavorVisibility(fwVersion) {
     
     var hidenexHEN = !devMode;
 
-    var hidePS4HEN = (fwNum > commonMax && fwNum != 4.55 && fwNum != 4.74) ? true : false;
-
     var goldHenInputInitial = document.getElementById('goldhen-label-initial');
     var goldHenInputExploit = document.getElementById('goldhen-label-exploit');
     var goldHenVersionSelector = document.getElementById('chooseGoldHEN');
@@ -114,28 +106,15 @@ function updateHenFlavorVisibility(fwVersion) {
     var nexHENInputInitial = document.getElementById('nexHEN-label-initial');
     var nexHENInputExploit = document.getElementById('nexHEN-label-exploit');
 
-    var PS4HENInputInitial = document.getElementById('PS4HEN-label-initial');
-    var PS4HENInputExploit = document.getElementById('PS4HEN-label-exploit');
-
     if (hideGoldHEN) {
         if (goldHenInputInitial && goldHenInputExploit && goldHenVersionSelector) {
             toggleVisibility(goldHenInputInitial.id, !hideGoldHEN);
             toggleVisibility(goldHenInputExploit.id, !hideGoldHEN);
             toggleVisibility(goldHenVersionSelector.id, !hideGoldHEN);
         }
-        var henInputs = document.querySelectorAll(
-            'input[name="hen"][value="PS4HEN"], input[name="hen2"][value="PS4HEN"]'
-        );
-        for (var i = 0; i < henInputs.length; i++) {
-            henInputs[i].checked = true;
-        }
-        user.currentJbFlavor = 'PS4HEN';
-        storage.set('jailbreakFlavor', 'PS4HEN');
     }
 
     toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
     toggleVisibility(nexHENInputExploit.id, !hidenexHEN);
 
-    toggleVisibility(PS4HENInputInitial.id, !hidePS4HEN);
-    toggleVisibility(PS4HENInputExploit.id, !hidePS4HEN);
 }
