@@ -4,7 +4,7 @@
 
 
 #initial-screen.compact{
-    background-color: #401E8A !important;
+    background-color: #003791 !important;
 }
 
 input[type="radio"]:checked {
@@ -60,7 +60,7 @@ input[type="radio"]:checked {
 
 /* Background Colors */
 .bg-gray-900 {
-    background-color: #401E8A;
+    background-color: #003791;
 }
 
 .bg-gray-800 {
