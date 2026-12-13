@@ -269,3 +269,6 @@ input[type="radio"]:checked {
     border-color: #d1d5db;
     /* Approximation for gray-300 */
 }
+
+/* Initial screen firmware compatibility text */
+#PS4FW { color: #FFD700 !important; }
