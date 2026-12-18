@@ -1,4 +1,5 @@
 var GOLDHEN_VERSIONS = {
+    'GHv2.4b19': 'goldhen_v2.4b19.bin',
     'GHv2.4b18.14': 'goldhen_v2.4b18.14.bin',
     'GHv2.4b18.13': 'goldhen_v2.4b18.13.bin',
     'GHv2.4b18.12': 'goldhen_v2.4b18.12.bin',
@@ -7,12 +8,13 @@ var GOLDHEN_VERSIONS = {
     'GHv2.4b18.8':  'goldhen_v2.4b18.8.bin',
 };
 
-var GOLDHEN_DEFAULT = 'GHv2.4b18.14'; // Latest
+var GOLDHEN_DEFAULT = 'GHv2.4b19'; // Latest
 var HEN_BASE_PATH   = './includes/payloads/HEN/';
 var DEFAULT_HEN     = "GoldHEN";
 
 function GoldHEN() {
     var version = storage.getString('GHVer', GOLDHEN_DEFAULT);
+    if (version === 'GHv2.4b18.14') version = GOLDHEN_DEFAULT;
     var filename = GOLDHEN_VERSIONS[version] || GOLDHEN_VERSIONS[GOLDHEN_DEFAULT];
     storage.session.set('payload_path', HEN_BASE_PATH + filename);
 }
@@ -46,6 +48,7 @@ function setGoldHENVer(value) {
 
 function loadGoldHENVer() {
     var goldHenVer = storage.getString('GHVer', GOLDHEN_DEFAULT);
+    if (goldHenVer === 'GHv2.4b18.14') goldHenVer = GOLDHEN_DEFAULT;
     // Fall back to default if stored value is no longer valid
     if (!GOLDHEN_VERSIONS[goldHenVer]) goldHenVer = GOLDHEN_DEFAULT;
     var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + goldHenVer + '"]');
