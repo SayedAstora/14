@@ -207,6 +207,14 @@ async function wobkot() {
   }
 }
 
+async function slopkitBlackpool() {
+  log('Loading Slopkit Blackpool for PS4 14.04...');
+  try {
+    await getScript('src/slopkit-blackpool/main.js', false, devMode);
+    await getScript('src/slopkit-blackpool/js/jb.js', true, devMode);
+  } catch (error) { log(error, 'red'); }
+}
+
 // Apply language after loading the language file
 async function initLanguage() {
   try {
@@ -288,3 +296,4 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW] = slopkitAfterglow;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_AFTERGLOW] = wobkot;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_BLACKPOOL] = slopkitBlackpool;
