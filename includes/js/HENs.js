@@ -98,7 +98,7 @@ function loadJbFlavor() {
 function updateHenFlavorVisibility(fwVersion) {
     var fwNum = parseFloat(fwVersion);
     if (isNaN(fwNum)) return;
-    var hideGoldHEN = (fwNum > 14.02 || fwNum < 5.05) ? true : false;
+    var hideGoldHEN = (fwNum > 14.04 || fwNum < 5.05) ? true : false;
     
     var hidenexHEN = !devMode;
 
