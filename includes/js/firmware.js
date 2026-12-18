@@ -16,7 +16,8 @@ var EXPLOIT_CHAINS = {
     BPF_DOUBLE_FREE:     8,   // src/bpf-double-free/main.js      (4.50 – 5.07)
     SLOPKIT_AFTERGLOW:   9,   // src/slopkit-afterglow/jb.js      (13.52 – 14.00)
     WOBKOT_LAPSE:        10,  // src/wobkot/main.js               (9.00 – 12.02)
-    WOBKOT_AFTERGLOW:    11   // src/wobkot/afterglow.js          (9.00 – 14.02)
+    WOBKOT_AFTERGLOW:    11,  // src/wobkot/afterglow.js          (9.00 – 14.02)
+    SLOPKIT_BLACKPOOL: 13  // src/slopkit-blackpool/main.js (14.04)
 };
 
 // Exploit chain ranges and preferences
@@ -114,7 +115,8 @@ var FIRMWARE_RANGES = [
         isDefault:   true,
         prefMin:     10.00,
         prefMax:     14.02
-    }
+    },
+    { id: EXPLOIT_CHAINS.SLOPKIT_BLACKPOOL, label: 'Slopkit Blackpool', min: 14.04, max: 14.04, isDefault: true, prefMin: 14.04, prefMax: 14.04 }
 ];
 
 /**
@@ -249,6 +251,7 @@ function getCachePage(fwVersion) {
         { min: 13.00, max: 13.00, page: 'cache1300.html' },
         { min: 13.02, max: 13.52, page: 'cache1302-1352.html' },
         { min: 14.00, max: 14.02, page: 'cache140x.html' },
+        { min: 14.04, max: 14.04, page: 'cache1404.html' },
     ];
 
     var matchedPage = 'cachePayloads.html';
