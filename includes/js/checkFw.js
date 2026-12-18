@@ -26,7 +26,7 @@ function CheckFW() {
             var dotIndex = fwVersion.indexOf('.');
             var major = dotIndex !== -1 ? fwVersion.substring(0, dotIndex) : fwVersion;
             if (user.ps4Fw >= 4.50 && user.ps4Fw <= 5.07) major = '450-507';
-            if (user.ps4Fw == 14.00 || user.ps4Fw == 14.02) major = '140x';
+            if (user.ps4Fw == 14.00 || user.ps4Fw == 14.02 || user.ps4Fw == 14.04) major = '140x';
             var el = document.getElementById('fw' + major);
             if (el) el.classList.add('fwSelected');
 
@@ -194,4 +194,6 @@ function updateExploitChainVisibility(fwVersion) {
     toggleVisibility('slopkitAfterglowExp',   isChainSupported(EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW, fwNum));
     toggleVisibility('wobkotLapseExp',        isChainSupported(EXPLOIT_CHAINS.WOBKOT_LAPSE, fwNum));
     toggleVisibility('wobkotAfterglowExp',    isChainSupported(EXPLOIT_CHAINS.WOBKOT_AFTERGLOW, fwNum));
+    var blackpoolOption = document.getElementById('slopkitBlackpoolExp');
+    if (blackpoolOption) toggleVisibility('slopkitBlackpoolExp', isChainSupported(EXPLOIT_CHAINS.SLOPKIT_BLACKPOOL, fwNum));
 }
