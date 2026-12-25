@@ -1,4 +1,5 @@
 var GOLDHEN_VERSIONS = {
+    'GHv2.4b19.3': 'goldhen_v2.4b19.3.bin',
     'GHv2.4b19': 'goldhen_v2.4b19.bin',
     'GHv2.4b18.14': 'goldhen_v2.4b18.14.bin',
     'GHv2.4b18.13': 'goldhen_v2.4b18.13.bin',
@@ -8,13 +9,13 @@ var GOLDHEN_VERSIONS = {
     'GHv2.4b18.8':  'goldhen_v2.4b18.8.bin',
 };
 
-var GOLDHEN_DEFAULT = 'GHv2.4b19'; // Latest
+var GOLDHEN_DEFAULT = 'GHv2.4b19.3'; // Latest
 var HEN_BASE_PATH   = './includes/payloads/HEN/';
 var DEFAULT_HEN     = "GoldHEN";
 
 function GoldHEN() {
     var version = storage.getString('GHVer', GOLDHEN_DEFAULT);
-    if (version === 'GHv2.4b18.14') version = GOLDHEN_DEFAULT;
+    if (version === 'GHv2.4b18.14' || version === 'GHv2.4b19') version = GOLDHEN_DEFAULT;
     var filename = GOLDHEN_VERSIONS[version] || GOLDHEN_VERSIONS[GOLDHEN_DEFAULT];
     storage.session.set('payload_path', HEN_BASE_PATH + filename);
 }
@@ -48,7 +49,10 @@ function setGoldHENVer(value) {
 
 function loadGoldHENVer() {
     var goldHenVer = storage.getString('GHVer', GOLDHEN_DEFAULT);
-    if (goldHenVer === 'GHv2.4b18.14') goldHenVer = GOLDHEN_DEFAULT;
+    if (goldHenVer === 'GHv2.4b18.14' || goldHenVer === 'GHv2.4b19') {
+        goldHenVer = GOLDHEN_DEFAULT;
+        storage.set('GHVer', goldHenVer);
+    }
     // Fall back to default if stored value is no longer valid
     if (!GOLDHEN_VERSIONS[goldHenVer]) goldHenVer = GOLDHEN_DEFAULT;
     var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + goldHenVer + '"]');
@@ -59,12 +63,12 @@ function isGoldHENVersionAllowed(version) {
     var fw = getPs4FwVersion();
 
     if (fw >= 14.02) {
-        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.13';
+        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b19' || version === 'GHv2.4b18.13';
     }
 
     // Firmware > 13.00: Only default and v18.12 are allowed
     if (fw > 13.00) {
-        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.12' || version === 'GHv2.4b18.13';
+        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b19' || version === 'GHv2.4b18.12' || version === 'GHv2.4b18.13';
     }
 
     // Default fallback for supported lower firmwares

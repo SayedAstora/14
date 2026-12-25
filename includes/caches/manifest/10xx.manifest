@@ -1,4 +1,5 @@
 CACHE MANIFEST
+# Default GoldHEN v2.4b19.3 cache revision 2026-12-25
 # Store logo embedded revision 2026-12-13
 # GoldHEN v2.4b19 cache revision 2026-12-18
 # v2.4
@@ -66,6 +67,7 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.13.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.14.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b19.bin
+../../../includes/payloads/HEN/goldhen_v2.4b19.3.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.8.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.9.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.10.bin
