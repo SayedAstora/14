@@ -639,6 +639,20 @@ function run() {
         }
       }
       plog("X1408S-CHAIN", "cf2=0x" + cfpFound.toString(16) + " view=0x" + viewPtr.toString(16) + " base=0x" + baseAddr.toString(16) + " len=" + byteLen.toString() + " buf=0x" + bufferPtr.toString(16));
+      // PS4 14.05: a failed memory chain previously left the page stuck forever.
+      // Retry this exploit attempt only; do not alter the other firmware paths.
+      if (bufferPtr === 0n) {
+        var chainAttempt = window.__kexAttempt || 1;
+        if (chainAttempt < 5) {
+          plog("X1408S-RETRY", "no memory chain, attempt " + chainAttempt + " of 5");
+          try { sessionStorage.setItem("x1408s_try", String(chainAttempt)); } catch (e) { }
+          setTimeout(function () { location.reload(); }, 1000);
+        } else {
+          plog("X1408S-NOWIN", "No memory chain after 5 attempts; refresh the page to try again");
+          try { sessionStorage.removeItem("x1408s_try"); } catch (e) { }
+        }
+        return;
+      }
       if (bufferPtr !== 0n) {
         var bufferD = readMem(bufferPtr, 128);
         plog("X1408S-BUF", "d=" + bufferD);
