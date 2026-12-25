@@ -397,6 +397,34 @@ function _wobkot() {
   }));
   return _wobkot.apply(this, arguments);
 }
+function exlpo() {
+  return _exlpo.apply(this, arguments);
+}function _exlpo() {
+  _exlpo = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
+    var _t9;
+    return _regenerator().w(function (_context1) {
+      while (1) switch (_context1.p = _context1.n) {
+        case 0:
+          log("Loading 14.05 exploit chain");
+          _context1.p = 1;
+          _context1.n = 2;
+          return getScript("src/exlpo/main.js", false, devMode);
+        case 2:
+          run();
+          _context1.n = 4;
+          break;
+        case 3:
+          _context1.p = 3;
+          _t9 = _context1.v;
+          log(_t9, "red");
+        case 4:
+          return _context1.a(2);
+      }
+    }, _callee1, null, [[1, 3]]);
+  }));
+  return _exlpo.apply(this, arguments);
+}
+
 function initLanguage() {
   return _initLanguage.apply(this, arguments);
 } // Load settings
@@ -524,3 +552,4 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.RELAPSE] = relapseJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW] = slopkitAfterglow;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.EXLPO] = exlpo;
