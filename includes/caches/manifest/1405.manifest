@@ -1,10 +1,12 @@
 CACHE MANIFEST
+# EXLPO font and resumed retry revision 2026-12-25
 # EXLPO 14.05 memory-chain retry revision 2026-12-25
 # Default GoldHEN v2.4b19.3 cache revision 2026-12-25
 # v4
 # Generated on 2026-12-25
 
 CACHE:
+../../../f.ttf
 ../../../
 ../../../index.html
 ../../../background.webp

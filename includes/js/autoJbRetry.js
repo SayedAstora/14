@@ -39,6 +39,20 @@ function autoJailbreak() {
     // check if supported ps4
     var isSupported = isFirmwareSupported(window.ps4Fw);
     if (!isSupported || !window.ps4Fw) return;
+    
+    // The EXLPO 14.05 exploit reloads after failed memory-chain attempts.
+    // Resume just that pending retry instead of returning to the home screen.
+    if (parseFloat(window.ps4Fw) === 14.05) {
+        var exlpoRetry = parseInt(sessionStorage.getItem('x1408s_try') || '0', 10);
+        if (exlpoRetry > 0 && exlpoRetry < 5) {
+            setTimeout(function () {
+                if (user.blockJailbreak) return;
+                user.blockJailbreak = true;
+                jailbreak();
+            }, 350);
+            return;
+        }
+    }
 
     // If auto jb retry is checked and previous jailbreak attempt was unsuccessful, retry jailbreak with a timer
     if (autoJbRetryChecked && autoJbRetrySessionChecked) {
