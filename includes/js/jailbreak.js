@@ -215,14 +215,6 @@ async function slopkitBlackpool() {
   } catch (error) { log(error, 'red'); }
 }
 
-async function exlpo() {
-  log('Loading PS4 14.05 EXLPO exploit chain');
-  try {
-    await getScript('src/exlpo/main.js', false, devMode);
-    run();
-  } catch (error) { log(error, 'red'); }
-}
-
 // Apply language after loading the language file
 async function initLanguage() {
   try {
@@ -305,4 +297,3 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_AFTERGLOW] = wobkot;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_BLACKPOOL] = slopkitBlackpool;
-EXPLOIT_HANDLERS[EXPLOIT_CHAINS.EXLPO] = function () { window.location.href = './exlpo/index.html'; };
