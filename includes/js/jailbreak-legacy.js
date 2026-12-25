@@ -552,4 +552,4 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.RELAPSE] = relapseJailbreak;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW] = slopkitAfterglow;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
-EXPLOIT_HANDLERS[EXPLOIT_CHAINS.EXLPO] = function () { window.location.href = './exlpo/'; };
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.EXLPO] = function () { window.location.href = './exlpo/index.html'; };
